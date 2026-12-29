@@ -2,14 +2,18 @@
 
 本仓库仅用于分发 **PCR 打轴工具（pcrtool）** 的 Windows 安装包，**不包含源代码**。
 
+当前最新版本：**v0.3.3**（[前往下载](../../releases/tag/v0.3.3)）
+
 ## 下载
 
 前往 [Releases](../../releases) 页面下载最新版本的安装包：
 
 | 文件 | 说明 |
 | --- | --- |
-| `pcrtool_<version>_x64-setup.exe` | Windows x64 安装程序（NSIS） |
+| `pcrtool_<version>_x64-setup.exe` | Windows x64 安装程序（NSIS 完整包，内嵌全部运行库） |
 | `SHA256SUMS.txt` | 安装包校验值 |
+
+已安装旧版的用户可直接使用应用内自动更新（自动下载 slim 更新包并提示重启安装），无需手动下载。
 
 ## 校验安装包完整性
 
@@ -18,13 +22,13 @@
 **PowerShell**
 
 ```powershell
-Get-FileHash .\pcrtool_0.2.4_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\pcrtool_0.3.3_x64-setup.exe -Algorithm SHA256
 ```
 
 **CMD**
 
 ```cmd
-certutil -hashfile pcrtool_0.2.4_x64-setup.exe SHA256
+certutil -hashfile pcrtool_0.3.3_x64-setup.exe SHA256
 ```
 
 输出应与 `SHA256SUMS.txt` 中对应行一致。
@@ -41,6 +45,11 @@ certutil -hashfile pcrtool_0.2.4_x64-setup.exe SHA256
 - Windows 10 / 11 x64
 - 已安装并配置好 Android 模拟器（用于连接设备侧）
 - 首次运行需要联网拉取运行所需的数据
+
+## v0.3.3 更新摘要
+
+- 新增「结算页面恢复」手动救援：仅在终极兜底异常（卡住结算或点确认后未继续）时使用，主线程解冻放行
+- 收尾保护支持多子项自由组合：新增末位 UB 暂停，可与剩余 N 帧暂停、终极兜底任意组合同时生效
 
 ## 使用范围声明
 
